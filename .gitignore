@@ -1,6 +1,13 @@
 .venv/
+node_modules/
+client/node_modules/
+client/.next/
+dist/
+coverage/
+.idea/
 __pycache__/
 *.py[cod]
 db.sqlite3
 data/
 .DS_Store
+npm-debug.log

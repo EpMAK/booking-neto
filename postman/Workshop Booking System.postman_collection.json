@@ -49,7 +49,7 @@
           "mode": "raw",
           "raw": "{\n  \"username\": \"student\",\n  \"email\": \"student@example.com\",\n  \"password\": \"password123\"\n}"
         },
-        "url": "{{base_url}}/api/auth/register/"
+        "url": "{{base_url}}/api/auth/register"
       }
     },
     {
@@ -79,7 +79,37 @@
           "mode": "raw",
           "raw": "{\n  \"username\": \"student\",\n  \"password\": \"password123\"\n}"
         },
-        "url": "{{base_url}}/api/auth/login/"
+        "url": "{{base_url}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Вход администратора",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('успешно', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('token', body.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": "{{base_url}}/api/auth/login"
       }
     },
     {
@@ -97,7 +127,7 @@
       ],
       "request": {
         "method": "GET",
-        "url": "{{base_url}}/api/workshops/"
+        "url": "{{base_url}}/api/workshops"
       }
     },
     {
@@ -115,7 +145,7 @@
       ],
       "request": {
         "method": "GET",
-        "url": "{{base_url}}/api/workshops/{{workshop_id}}/"
+        "url": "{{base_url}}/api/workshops/{{workshop_id}}"
       }
     },
     {
@@ -147,9 +177,9 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"title\": \"Django REST Framework\",\n  \"description\": \"Создание REST API на Django.\",\n  \"starts_at\": \"2026-07-01T10:00:00+05:00\",\n  \"capacity\": 20\n}"
+          "raw": "{\n  \"title\": \"NestJS REST API\",\n  \"description\": \"Создание REST API на NestJS.\",\n  \"startsAt\": \"2030-07-01T10:00:00.000Z\",\n  \"capacity\": 20\n}"
         },
-        "url": "{{base_url}}/api/workshops/"
+        "url": "{{base_url}}/api/workshops"
       }
     },
     {
@@ -181,7 +211,7 @@
           "mode": "raw",
           "raw": "{\n  \"capacity\": 25\n}"
         },
-        "url": "{{base_url}}/api/workshops/{{workshop_id}}/"
+        "url": "{{base_url}}/api/workshops/{{workshop_id}}"
       }
     },
     {
@@ -213,9 +243,9 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"workshop_id\": {{workshop_id}}\n}"
+          "raw": "{\n  \"workshopId\": {{workshop_id}}\n}"
         },
-        "url": "{{base_url}}/api/bookings/"
+        "url": "{{base_url}}/api/bookings"
       }
     },
     {
@@ -239,7 +269,7 @@
             "value": "Token {{token}}"
           }
         ],
-        "url": "{{base_url}}/api/bookings/{{booking_id}}/"
+        "url": "{{base_url}}/api/bookings/{{booking_id}}"
       }
     },
     {
@@ -263,7 +293,7 @@
             "value": "Token {{token}}"
           }
         ],
-        "url": "{{base_url}}/api/bookings/"
+        "url": "{{base_url}}/api/bookings"
       }
     },
     {
@@ -287,7 +317,7 @@
             "value": "Token {{token}}"
           }
         ],
-        "url": "{{base_url}}/api/bookings/{{booking_id}}/"
+        "url": "{{base_url}}/api/bookings/{{booking_id}}"
       }
     },
     {
@@ -311,7 +341,7 @@
             "value": "Token {{token}}"
           }
         ],
-        "url": "{{base_url}}/api/workshops/{{workshop_id}}/"
+        "url": "{{base_url}}/api/workshops/{{workshop_id}}"
       }
     }
   ]

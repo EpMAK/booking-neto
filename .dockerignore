@@ -1,7 +1,13 @@
+node_modules/
+client/
+dist/
+coverage/
+.git/
+.idea/
 .venv/
 __pycache__/
 *.py[cod]
-.git/
-.idea/
 db.sqlite3
+data/
 .DS_Store
+npm-debug.log

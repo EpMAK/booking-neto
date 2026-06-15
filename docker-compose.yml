@@ -4,13 +4,23 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DJANGO_DEBUG: "1"
-      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,0.0.0.0"
-      DJANGO_SECRET_KEY: "dev-only-workshop-booking-secret-key"
-      SQLITE_NAME: "/app/data/db.sqlite3"
+      PORT: "8000"
+      JWT_SECRET: "dev-only-workshop-booking-secret"
+      SQLITE_NAME: "/app/data/db.sqlite"
+      ADMIN_USERNAME: "admin"
+      ADMIN_PASSWORD: "password123"
+      ADMIN_EMAIL: "admin@example.com"
     volumes:
-      - .:/app
       - sqlite_data:/app/data
+  client:
+    build:
+      context: ./client
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: "http://localhost:8000/api"
+    depends_on:
+      - web
 
 volumes:
   sqlite_data:

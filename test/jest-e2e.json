@@ -1,0 +1,23 @@
+{
+  "moduleFileExtensions": [
+    "js",
+    "json",
+    "ts"
+  ],
+  "rootDir": "..",
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "modulePathIgnorePatterns": [
+    "<rootDir>/client",
+    "<rootDir>/dist",
+    "<rootDir>/node_modules"
+  ],
+  "testPathIgnorePatterns": [
+    "<rootDir>/client",
+    "<rootDir>/dist",
+    "<rootDir>/node_modules"
+  ],
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  }
+}
