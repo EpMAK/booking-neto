@@ -35,15 +35,59 @@ npm run start:dev
 
 API будет доступно по адресу `http://127.0.0.1:8000/api/`.
 
-## Запуск через Docker
+## Запуск через Docker Compose
+
+Для запуска не нужно устанавливать зависимости локально. Достаточно Docker и Docker Compose.
+
+Соберите и запустите backend и клиент:
 
 ```bash
 docker compose up --build
 ```
 
-Backend будет доступен по адресу `http://127.0.0.1:8000/api/`, клиентская часть — по адресу `http://127.0.0.1:3000/`.
+После запуска будут доступны:
+
+- клиентская часть: `http://127.0.0.1:3000/`;
+- backend API: `http://127.0.0.1:8000/api/`;
+- список мастер-классов: `http://127.0.0.1:8000/api/workshops`.
+
+В `docker-compose.yml` поднимаются два сервиса:
+
+- `web` — NestJS API на порту `8000`;
+- `client` — Next.js клиент на порту `3000`.
 
 Контейнер backend сохраняет SQLite-базу в Docker volume `sqlite_data`.
+
+В Docker Compose уже настроен тестовый администратор:
+
+```text
+username: admin
+password: password123
+```
+
+Остановить контейнеры:
+
+```bash
+docker compose down
+```
+
+Остановить контейнеры и удалить volume с SQLite-базой:
+
+```bash
+docker compose down -v
+```
+
+Посмотреть логи:
+
+```bash
+docker compose logs -f
+```
+
+Проверить API после запуска:
+
+```bash
+curl http://127.0.0.1:8000/api/workshops
+```
 
 ## Клиентская часть
 
